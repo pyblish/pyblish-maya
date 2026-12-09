@@ -1,0 +1,11 @@
+name: GUI contracts
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: loonghao/vx@vx-v0.9.39
+      - run: vx just test
