@@ -13,7 +13,12 @@ from maya import mel, cmds
 
 # Local libraries
 from . import plugins
-from .vendor.Qt import QtWidgets, QtGui
+
+# Match Maya's Qt runtime instead of importing another installed binding.
+if cmds.about(qtVersion=True).startswith("6."):
+    from PySide6 import QtWidgets, QtGui
+else:
+    from .vendor.Qt import QtWidgets, QtGui
 
 self = sys.modules[__name__]
 self._has_been_setup = False
